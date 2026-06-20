@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRUX — A school for ambitious learners</title>
+<meta name="description" content="CRUX is a cohort-based academy for people tired of tutorials that stop right before it gets hard. Small cohorts, real mentors, a path that doesn't skip the crux." />
+
+<!-- Fonts: Fraunces (display serif) · Hanken Grotesk (body) · Space Mono (structural labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* =================================================================
+   CRUX — Design Tokens
+   Re-theme the entire site by editing the variables below.
+   This is the single source of truth for color, type, and spacing.
+   ================================================================= */
+:root{
+  /* — Brand palette (light) — */
+  --paper:        #FBFAF7;   /* warm page background          */
+  --paper-2:      #F2EFE7;   /* raised surface / cards        */
+  --paper-3:      #EAE6DA;   /* hairlines, subtle fills       */
+  --ink:          #181611;   /* primary text                  */
+  --ink-soft:     #5A554A;   /* secondary text                */
+  --pine:         #15543F;   /* primary accent — growth       */
+  --pine-deep:    #0E3B2C;   /* hover / emphasis              */
+  --gold:         #C7972F;   /* the "path" thread             */
+  --gold-soft:    #E9D8A6;   /* gold tint                     */
+
+  /* — Type scale (fluid) — */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono:    "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --step--1: clamp(0.80rem, 0.77rem + 0.15vw, 0.90rem);
+  --step-0:  clamp(1.00rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1:  clamp(1.25rem, 1.15rem + 0.50vw, 1.55rem);
+  --step-2:  clamp(1.60rem, 1.40rem + 1.00vw, 2.20rem);
+  --step-3:  clamp(2.10rem, 1.70rem + 2.00vw, 3.30rem);
+  --step-4:  clamp(2.80rem, 2.00rem + 4.00vw, 5.40rem);
+
+  /* — Spacing & shape — */
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+  --maxw: 1180px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(24,22,17,.05), 0 12px 36px -18px rgba(24,22,17,.22);
+  --ring: 0 0 0 3px rgba(21,84,63,.28);
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+/* — Dark theme: same tokens, re-pointed — */
+html[data-theme="dark"]{
+  --paper:        #0F1310;
+  --paper-2:      #171C18;
+  --paper-3:      #232A24;
+  --ink:          #F3F1E9;
+  --ink-soft:     #A7A59A;
+  --pine:         #5FBF98;
+  --pine-deep:    #8BD8B6;
+  --gold:         #E2BC63;
+  --gold-soft:    #4A4326;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 48px -22px rgba(0,0,0,.7);
+  --ring: 0 0 0 3px rgba(95,191,152,.32);
+}
+
+/* =================================================================
+   Base
+   ================================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important; transition:none !important}
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--step-0);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  transition:background .5s var(--ease), color .5s var(--ease);
+}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.04;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:6px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{
+  font-family:var(--font-mono);font-size:var(--step--1);
+  text-transform:uppercase;letter-spacing:.22em;color:var(--pine);
+}
+html[data-theme="dark"] .eyebrow{color:var(--pine)}
+.mono{font-family:var(--font-mono)}
+
+/* — Buttons — */
+.btn{
+  display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--font-body);font-weight:600;font-size:var(--step-0);
+  padding:.78em 1.4em;border-radius:999px;border:1px solid transparent;
+  cursor:pointer;transition:transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--pine);color:var(--paper)}
+html[data-theme="dark"] .btn-primary{color:#0F1310}
+.btn-primary:hover{background:var(--pine-deep)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--paper-3)}
+.btn-ghost:hover{border-color:var(--pine);color:var(--pine)}
+.arrow{transition:transform .25s var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* =================================================================
+   Nav
+   ================================================================= */
+.nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid transparent;
+  transition:background .4s var(--ease), border-color .4s var(--ease);
+}
+.nav.scrolled{background:color-mix(in srgb, var(--paper) 82%, transparent);border-color:var(--paper-3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:.6em;font-family:var(--font-display);font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+.brand-mark{width:26px;height:26px;flex:0 0 auto}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.2rem)}
+.nav-links a{font-size:var(--step--1);color:var(--ink-soft);font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:.7rem}
+.theme-toggle{
+  width:40px;height:40px;display:grid;place-items:center;border-radius:999px;
+  border:1px solid var(--paper-3);background:transparent;color:var(--ink);cursor:pointer;transition:.25s var(--ease);
+}
+.theme-toggle:hover{border-color:var(--pine);color:var(--pine)}
+.nav-toggle{display:none;background:none;border:0;color:var(--ink);cursor:pointer;width:40px;height:40px}
+@media (max-width:860px){
+  .nav-links{
+    position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:flex-start;gap:0;
+    background:var(--paper);border-bottom:1px solid var(--paper-3);padding:.5rem var(--gutter) 1.4rem;
+    transform:translateY(-130%);transition:transform .4s var(--ease);box-shadow:var(--shadow)
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{padding:.85rem 0;width:100%;border-bottom:1px solid var(--paper-3);font-size:var(--step-0)}
+  .nav-toggle{display:grid;place-items:center}
+  .nav .btn-primary{display:none}
+}
+
+/* =================================================================
+   Hero
+   ================================================================= */
+.hero{position:relative;overflow:hidden;padding:clamp(3rem,7vw,6rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:2.5rem}}
+.hero h1{font-size:var(--step-4);margin:.5rem 0 1.1rem;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--pine);font-weight:400}
+.hero .lede{font-size:var(--step-1);color:var(--ink-soft);max-width:42ch;line-height:1.45}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.hero-trust{display:flex;align-items:center;gap:.7rem;margin-top:1.8rem;color:var(--ink-soft);font-size:var(--step--1)}
+.avatars{display:flex}
+.avatars .av{width:34px;height:34px;border-radius:999px;border:2px solid var(--paper);margin-left:-10px;display:grid;place-items:center;font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:var(--paper)}
+.avatars .av:first-child{margin-left:0}
+
+/* — Hero signature: the ascent path — */
+.ascent{position:relative;aspect-ratio:1/1.08;width:100%}
+.ascent svg{width:100%;height:100%;overflow:visible}
+.path-line{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.node{opacity:0;animation:pop .5s var(--ease) forwards}
+.node circle{fill:var(--paper);stroke:var(--pine);stroke-width:2.5}
+.node .dot{fill:var(--pine)}
+.node text{font-family:var(--font-mono);font-size:11px;font-weight:700;fill:var(--ink)}
+.node.n1{animation-delay:.9s}.node.n2{animation-delay:1.4s}.node.n3{animation-delay:1.9s}.node.n4{animation-delay:2.4s}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.peak-flag{opacity:0;animation:pop .6s var(--ease) 2.7s forwards;transform-origin:bottom}
+.ascent-label{
+  position:absolute;font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--ink-soft);background:var(--paper-2);
+  padding:.3em .6em;border-radius:6px;border:1px solid var(--paper-3);white-space:nowrap;
+}
+
+/* =================================================================
+   Stats band
+   ================================================================= */
+.stats{border-block:1px solid var(--paper-3);background:var(--paper-2)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:clamp(2rem,4vw,3rem) 0}
+@media (max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:2rem}}
+.stat .num{font-family:var(--font-display);font-size:var(--step-3);font-weight:500;line-height:1}
+.stat .num .gold{color:var(--gold)}
+.stat .label{font-family:var(--font-mono);font-size:var(--step--1);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;margin-top:.5rem}
+
+/* =================================================================
+   Section scaffolding
+   ================================================================= */
+.section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.section-head{max-width:60ch;margin-bottom:clamp(2rem,4vw,3rem)}
+.section-head h2{font-size:var(--step-3);margin:.8rem 0 .8rem}
+.section-head p{color:var(--ink-soft);font-size:var(--step-1)}
+
+/* — The Path (signature, justified numbering: real sequence) — */
+.path-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--paper-3);border:1px solid var(--paper-3);border-radius:var(--radius-lg);overflow:hidden}
+@media (max-width:880px){.path-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.path-steps{grid-template-columns:1fr}}
+.path-step{background:var(--paper);padding:clamp(1.6rem,3vw,2.2rem);position:relative;transition:background .3s var(--ease)}
+.path-step:hover{background:var(--paper-2)}
+.path-step .idx{font-family:var(--font-mono);font-size:var(--step--1);color:var(--gold);font-weight:700;letter-spacing:.1em}
+.path-step h3{font-size:var(--step-1);margin:.9rem 0 .6rem}
+.path-step p{color:var(--ink-soft);font-size:var(--step-0)}
+.path-step .tick{position:absolute;top:1.4rem;right:1.4rem;width:9px;height:9px;border-radius:999px;background:var(--pine)}
+
+/* — Programs (data-driven) — */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.card{
+  background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--radius-lg);
+  padding:clamp(1.4rem,2.5vw,1.9rem);display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--pine)}
+.card .ic{width:42px;height:42px;border-radius:11px;background:var(--pine);display:grid;place-items:center;color:var(--paper)}
+html[data-theme="dark"] .card .ic{color:#0F1310}
+.card h3{font-size:var(--step-1)}
+.card p{color:var(--ink-soft);font-size:var(--step-0);flex:1}
+.card .meta{display:flex;flex-wrap:wrap;gap:.5rem;font-family:var(--font-mono);font-size:.72rem}
+.tag{padding:.32em .7em;border-radius:999px;background:var(--paper-3);color:var(--ink-soft);letter-spacing:.04em}
+.tag.live{background:var(--gold-soft);color:var(--pine-deep)}
+html[data-theme="dark"] .tag.live{color:var(--gold)}
+
+/* — Mentors — */
+.mentors{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+.mentor{text-align:left}
+.mentor .face{
+  width:100%;aspect-ratio:1/1;border-radius:var(--radius-lg);display:grid;place-items:center;
+  font-family:var(--font-display);font-size:var(--step-3);color:var(--paper);margin-bottom:1rem;
+}
+html[data-theme="dark"] .mentor .face{color:#0F1310}
+.mentor h3{font-size:var(--step-1)}
+.mentor .role{color:var(--pine);font-family:var(--font-mono);font-size:var(--step--1);margin-top:.3rem}
+.mentor .cred{color:var(--ink-soft);font-size:var(--step--1);margin-top:.5rem}
+
+/* — Testimonials (data-driven) — */
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.quote{background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--radius-lg);padding:clamp(1.5rem,3vw,2rem);display:flex;flex-direction:column;gap:1.1rem}
+.quote .mark{font-family:var(--font-display);font-size:3rem;line-height:.4;color:var(--gold);height:1.2rem}
+.quote blockquote{margin:0;font-size:var(--step-1);font-family:var(--font-display);font-weight:400;line-height:1.4}
+.quote .who{display:flex;align-items:center;gap:.8rem;margin-top:auto}
+.quote .who .av{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:.85rem;color:var(--paper)}
+html[data-theme="dark"] .quote .who .av{color:#0F1310}
+.quote .who .nm{font-weight:600;font-size:var(--step-0)}
+.quote .who .pg{color:var(--ink-soft);font-size:var(--step--1);font-family:var(--font-mono)}
+
+/* — Pricing — */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch}
+@media (max-width:880px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--radius-lg);padding:clamp(1.6rem,3vw,2.2rem);display:flex;flex-direction:column;gap:1.1rem;position:relative}
+.tier.featured{border-color:var(--pine);background:linear-gradient(180deg, color-mix(in srgb,var(--pine) 8%, var(--paper-2)), var(--paper-2))}
+.tier .flag{position:absolute;top:-12px;left:clamp(1.6rem,3vw,2.2rem);background:var(--pine);color:var(--paper);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.4em .8em;border-radius:999px}
+html[data-theme="dark"] .tier .flag{color:#0F1310}
+.tier h3{font-size:var(--step-1)}
+.tier .price{font-family:var(--font-display);font-size:var(--step-3);font-weight:500;line-height:1}
+.tier .price span{font-family:var(--font-body);font-size:var(--step--1);color:var(--ink-soft);font-weight:500}
+.tier ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.tier li{display:flex;gap:.6rem;align-items:flex-start;color:var(--ink-soft);font-size:var(--step-0)}
+.tier li svg{flex:0 0 auto;margin-top:.25em;color:var(--pine)}
+.tier .seats{font-family:var(--font-mono);font-size:var(--step--1);color:var(--gold)}
+
+/* — FAQ (accordion, data-driven) — */
+.faq{max-width:760px;margin-inline:auto}
+.qa{border-bottom:1px solid var(--paper-3)}
+.qa button{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;color:var(--ink);
+  font-family:var(--font-display);font-size:var(--step-1);font-weight:500;
+  padding:1.3rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.qa .sign{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;color:var(--pine);transition:transform .3s var(--ease)}
+.qa[aria-expanded="true"] .sign{transform:rotate(45deg)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.qa .ans p{color:var(--ink-soft);padding-bottom:1.3rem;font-size:var(--step-0);max-width:60ch}
+
+/* — Final CTA — */
+.final{position:relative;overflow:hidden;background:var(--pine);color:var(--paper);border-radius:var(--radius-lg);padding:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,5vw,4rem);text-align:center}
+html[data-theme="dark"] .final{background:var(--paper-2);border:1px solid var(--paper-3);color:var(--ink)}
+.final h2{font-size:var(--step-3);color:inherit;max-width:18ch;margin-inline:auto}
+.final p{color:color-mix(in srgb, var(--paper) 78%, transparent);margin:1rem auto 1.8rem;max-width:48ch}
+html[data-theme="dark"] .final p{color:var(--ink-soft)}
+.final .btn-primary{background:var(--gold);color:var(--ink)}
+.final .btn-primary:hover{background:var(--gold-soft)}
+.final-glow{position:absolute;width:60%;height:200%;top:-50%;right:-10%;background:radial-gradient(circle, rgba(199,151,47,.35), transparent 60%);pointer-events:none}
+
+/* — Footer — */
+.foot{border-top:1px solid var(--paper-3);padding:clamp(2.5rem,5vw,3.5rem) 0 2rem;margin-top:clamp(3rem,6vw,5rem)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot h4{font-family:var(--font-mono);font-size:var(--step--1);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin:0 0 1rem}
+.foot a{display:block;color:var(--ink-soft);font-size:var(--step-0);padding:.3rem 0;transition:color .2s}
+.foot a:hover{color:var(--pine)}
+.foot .blurb{color:var(--ink-soft);font-size:var(--step-0);max-width:32ch;margin-top:1rem}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--paper-3);color:var(--ink-soft);font-size:var(--step--1);font-family:var(--font-mono)}
+
+/* — Scroll reveal — */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="CRUX home">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 L22 20 H2 Z" stroke="var(--pine)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 2 L17 11 L12 9 L7 11 Z" fill="var(--gold)"/>
+      </svg>
+      CRUX
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#path">How it works</a>
+      <a href="#programs">Programs</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <a href="#pricing" class="btn btn-primary">Find your program</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Cohort-based mastery programs</span>
+      <h1>Master the thing you keep <em>almost</em> learning.</h1>
+      <p class="lede">CRUX is a school for ambitious people tired of tutorials that quit right before it gets hard. Small cohorts, real mentors, and a path that doesn't skip the crux.</p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn btn-primary">Find your program <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#path" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatars" aria-hidden="true">
+          <span class="av" style="background:var(--pine)">AK</span>
+          <span class="av" style="background:var(--gold);color:var(--ink)">RM</span>
+          <span class="av" style="background:var(--pine-deep)">JL</span>
+          <span class="av" style="background:#7a5a2a">TS</span>
+        </div>
+        <span>Joined by <strong>12,000+</strong> learners across 40+ countries</span>
+      </div>
+    </div>
+
+    <!-- Signature: the ascent path -->
+    <div class="ascent" aria-hidden="true">
+      <svg viewBox="0 0 360 390" role="presentation">
+        <!-- the climbing line -->
+        <path class="path-line" d="M40 360 C 70 300, 120 320, 140 260 S 190 200, 220 180 S 280 120, 300 50"/>
+        <!-- milestone nodes -->
+        <g class="node n1" transform="translate(40,360)"><circle r="14"/><circle class="dot" r="4"/><text x="-4" y="4">01</text></g>
+        <g class="node n2" transform="translate(140,260)"><circle r="14"/><circle class="dot" r="4"/><text x="-4" y="4">02</text></g>
+        <g class="node n3" transform="translate(220,180)"><circle r="14"/><circle class="dot" r="4"/><text x="-4" y="4">03</text></g>
+        <g class="node n4" transform="translate(300,50)"><circle r="14"/><circle class="dot" r="4"/><text x="-4" y="4">04</text></g>
+        <!-- summit flag -->
+        <g class="peak-flag" transform="translate(300,50)">
+          <path d="M0 -16 V -42" stroke="var(--pine)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M0 -42 L24 -36 L0 -28 Z" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <span class="ascent-label" style="bottom:6%;left:2%">You are here</span>
+      <span class="ascent-label" style="top:2%;right:0">Mastery</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= STATS ============================= -->
+<section class="stats" aria-label="Outcomes">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><div class="num" data-count="12000" data-suffix="+">0</div><div class="label">Learners enrolled</div></div>
+    <div class="stat reveal"><div class="num" data-count="94" data-suffix="%"><span class="gold">0</span></div><div class="label">Finish their cohort</div></div>
+    <div class="stat reveal"><div class="num" data-count="49" data-decimal="true">0</div><div class="label">Avg. mentor rating /5</div></div>
+    <div class="stat reveal"><div class="num" data-count="40" data-suffix="+">0</div><div class="label">Countries</div></div>
+  </div>
+</section>
+
+<!-- ============================= THE PATH ============================= -->
+<section class="section" id="path">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Four pitches to the summit.</h2>
+      <p>Every CRUX program is a real sequence — not a playlist. You always know where you stand and what the next move is.</p>
+    </div>
+    <div class="path-steps reveal" id="pathSteps"><!-- rendered from JS --></div>
+  </div>
+</section>
+
+<!-- ============================= PROGRAMS ============================= -->
+<section class="section" id="programs" style="background:var(--paper-2);border-block:1px solid var(--paper-3)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Programs</span>
+      <h2>Pick the climb that fits.</h2>
+      <p>Each program runs as a guided cohort with weekly live sessions, a mentor cohort of ten, and a real project you ship at the end.</p>
+    </div>
+    <div class="cards reveal" id="programCards"><!-- rendered from JS --></div>
+  </div>
+</section>
+
+<!-- ============================= MENTORS ============================= -->
+<section class="section" id="mentors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Mentors</span>
+      <h2>Taught by people who've done the work.</h2>
+      <p>Not influencers. Practitioners who lead the room of ten and stay with you through the hard part.</p>
+    </div>
+    <div class="mentors reveal" id="mentorGrid"><!-- rendered from JS --></div>
+  </div>
+</section>
+
+<!-- ============================= TESTIMONIALS ============================= -->
+<section class="section" id="stories" style="background:var(--paper-2);border-block:1px solid var(--paper-3)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Outcomes</span>
+      <h2>Where the click happened.</h2>
+    </div>
+    <div class="quotes reveal" id="quoteGrid"><!-- rendered from JS --></div>
+  </div>
+</section>
+
+<!-- ============================= PRICING ============================= -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Enrolment</span>
+      <h2>One price. No upsells mid-climb.</h2>
+      <p>Every tier includes lifetime access to your course materials and the CRUX alumni community.</p>
+    </div>
+    <div class="tiers reveal" id="tierGrid"><!-- rendered from JS --></div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section class="section" id="faq" style="background:var(--paper-2);border-block:1px solid var(--paper-3)">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">Questions</span>
+      <h2>Before you rope in.</h2>
+    </div>
+    <div class="faq reveal" id="faqList"><!-- rendered from JS --></div>
+  </div>
+</section>
+
+<!-- ============================= FINAL CTA ============================= -->
+<section class="section" id="apply">
+  <div class="wrap">
+    <div class="final reveal">
+      <div class="final-glow" aria-hidden="true"></div>
+      <span class="eyebrow" style="color:var(--gold)">Next cohort starts soon</span>
+      <h2 style="margin-top:.8rem">Stop almost-learning it. Get to the crux.</h2>
+      <p>Applications for the upcoming cohort are open. It takes five minutes and there's no payment to apply.</p>
+      <a href="#" class="btn btn-primary">Apply for the next cohort <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="font-size:1.4rem">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 L22 20 H2 Z" stroke="var(--pine)" stroke-width="2" stroke-linejoin="round"/><path d="M12 2 L17 11 L12 9 L7 11 Z" fill="var(--gold)"/></svg>
+          CRUX
+        </a>
+        <p class="blurb">A school for ambitious learners. Built around the moment understanding clicks.</p>
+      </div>
+      <div><h4>Learn</h4><a href="#programs">Programs</a><a href="#path">How it works</a><a href="#mentors">Mentors</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Become a mentor</a><a href="#">Blog</a></div>
+      <div><h4>Support</h4><a href="#faq">FAQ</a><a href="#">Contact</a><a href="#">Scholarships</a><a href="#">Terms & privacy</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> CRUX Academy — a demo landing page.</span>
+      <span>Built to scale.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =================================================================
+   CONTENT MODEL
+   Edit these arrays to change the page. Markup renders itself.
+   Add a program / mentor / quote / FAQ = add one object. That's it.
+   ================================================================= */
+const PATH = [
+  {idx:"01", title:"Basecamp", body:"We assess where you actually are and set an honest line to the summit."},
+  {idx:"02", title:"Pitches", body:"Weekly live sessions, each a clean step up. Concepts land before they stack."},
+  {idx:"03", title:"The Crux", body:"The hard part most courses skip — worked through live, with a mentor beside you."},
+  {idx:"04", title:"Summit", body:"Ship a real project, defend it, and earn a certificate that means something."},
+];
+
+const PROGRAMS = [
+  {icon:"code",  title:"Software Engineering", body:"Go from scripts to systems. Architecture, testing, and shipping code that survives contact with users.", weeks:"12 weeks", level:"Intermediate", live:"Cohort opens Mar 4"},
+  {icon:"brain", title:"Data & AI", body:"Models you actually understand. From clean data to deployed, evaluated, honest machine learning.", weeks:"10 weeks", level:"Intermediate", live:"Cohort opens Mar 11"},
+  {icon:"pen",   title:"Product Design", body:"Design with intent. Research, systems, and interfaces that read as choices, not defaults.", weeks:"8 weeks", level:"Beginner-friendly", live:"Cohort opens Mar 18"},
+  {icon:"chat",  title:"Writing & Communication", body:"Write so people act. Structure, clarity, and persuasion for work that has to land.", weeks:"6 weeks", level:"All levels", live:"Cohort opens Apr 1"},
+];
+
+const MENTORS = [
+  {initials:"AK", name:"Anita Kapoor",   role:"Lead, Software", cred:"Ex-staff engineer · 14 yrs shipping production systems", c:"var(--pine)"},
+  {initials:"R M",name:"Rafael Mendes",  role:"Lead, Data & AI", cred:"Built ML platforms used by millions · PhD, applied stats", c:"var(--gold)"},
+  {initials:"JL", name:"Joanna Lin",     role:"Lead, Design",   cred:"Design systems for 3 unicorns · taught 2,000+ designers", c:"var(--pine-deep)"},
+  {initials:"TS", name:"Theo Sandberg",  role:"Lead, Writing",  cred:"Editor turned comms coach · 20 yrs in the craft", c:"#7a5a2a"},
+];
+
+const QUOTES = [
+  {quote:"The crux week was the first time a course didn't bail on me when it got hard. That's the whole difference.", name:"Maya R.", program:"Software · Cohort 19", c:"var(--pine)"},
+  {quote:"Ten people, one mentor, every week. I've taken eight online courses. This is the only one I finished.", name:"Daniel O.", program:"Data & AI · Cohort 21", c:"var(--gold)"},
+  {quote:"I came in able to copy patterns. I left able to explain why they work. That's mastery, not memorising.", name:"Priya N.", program:"Design · Cohort 17", c:"var(--pine-deep)"},
+];
+
+const TIERS = [
+  {name:"Self-paced", price:"$290", per:"one-time", featured:false, seats:"", cta:"btn-ghost",
+   feats:["Full course library","Project briefs & solutions","Alumni community access","Lifetime updates"]},
+  {name:"Cohort", price:"$890", per:"per program", featured:true, flag:"Most chosen", seats:"14 / 24 seats left",
+   cta:"btn-primary",
+   feats:["Everything in Self-paced","Weekly live sessions","Mentor cohort of ten","The Crux: live problem weeks","Certificate on completion"]},
+  {name:"Mentorship", price:"$1,690", per:"per program", featured:false, seats:"6 / 8 seats left",
+   cta:"btn-ghost",
+   feats:["Everything in Cohort","1:1 mentor sessions","Personal project review","Career & portfolio coaching","Priority alumni referrals"]},
+];
+
+const FAQ = [
+  {q:"Do I need experience to start?", a:"It depends on the program — each lists a level. Beginner-friendly programs assume nothing; intermediate ones assume comfort with the basics. If you're unsure, our team helps you place before you pay."},
+  {q:"What does a typical week look like?", a:"One live session with your mentor and cohort, a focused practice set, and async feedback. Plan for roughly five to seven hours a week. Sessions are recorded if you miss one."},
+  {q:"What is 'The Crux' exactly?", a:"It's the week built around the single hardest concept in the subject — the part most courses gloss over. We slow down, work it live, and don't move on until it clicks for the room."},
+  {q:"Is the certificate worth anything?", a:"It's earned by shipping and defending a real project, not by watching videos. Employers in our network recognise it, and your project becomes a portfolio piece you actually own."},
+  {q:"What if it's not for me?", a:"There's a two-week window from your cohort start for a full refund, no questions asked. If you've roped in and it's wrong, you shouldn't pay for it."},
+];
+
+/* =================================================================
+   RENDER
+   ================================================================= */
+const ICONS = {
+  code:'<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5 1 3 3 0 0 0 5-1 3 3 0 0 0 2-5 3 3 0 0 0-2-5 3 3 0 0 0-3-3 3 3 0 0 0-5 0z"/>',
+  pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z"/>'
+};
+const icoWrap = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+const $ = id => document.getElementById(id);
+
+$("pathSteps").innerHTML = PATH.map(s => `
+  <div class="path-step">
+    <span class="tick"></span>
+    <span class="idx">${s.idx}</span>
+    <h3>${s.title}</h3>
+    <p>${s.body}</p>
+  </div>`).join("");
+
+$("programCards").innerHTML = PROGRAMS.map(p => `
+  <article class="card">
+    <span class="ic">${icoWrap(ICONS[p.icon])}</span>
+    <h3>${p.title}</h3>
+    <p>${p.body}</p>
+    <div class="meta">
+      <span class="tag">${p.weeks}</span>
+      <span class="tag">${p.level}</span>
+      <span class="tag live">${p.live}</span>
+    </div>
+  </article>`).join("");
+
+$("mentorGrid").innerHTML = MENTORS.map(m => `
+  <div class="mentor">
+    <div class="face" style="background:${m.c}">${m.initials}</div>
+    <h3>${m.name}</h3>
+    <div class="role">${m.role}</div>
+    <div class="cred">${m.cred}</div>
+  </div>`).join("");
+
+$("quoteGrid").innerHTML = QUOTES.map(q => `
+  <figure class="quote">
+    <div class="mark">&ldquo;</div>
+    <blockquote>${q.quote}</blockquote>
+    <figcaption class="who">
+      <span class="av" style="background:${q.c}">${q.name.split(" ").map(w=>w[0]).join("")}</span>
+      <span><span class="nm">${q.name}</span><br><span class="pg">${q.program}</span></span>
+    </figcaption>
+  </figure>`).join("");
+
+$("tierGrid").innerHTML = TIERS.map(t => `
+  <div class="tier ${t.featured?'featured':''}">
+    ${t.flag?`<span class="flag">${t.flag}</span>`:''}
+    <h3>${t.name}</h3>
+    <div class="price">${t.price} <span>${t.per}</span></div>
+    <ul>${t.feats.map(f=>`<li>${check}<span>${f}</span></li>`).join("")}</ul>
+    ${t.seats?`<div class="seats">${t.seats}</div>`:''}
+    <a href="#apply" class="btn ${t.cta}">Choose ${t.name}</a>
+  </div>`).join("");
+
+$("faqList").innerHTML = FAQ.map(f => `
+  <div class="qa" aria-expanded="false">
+    <button>${f.q}<span class="sign"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <div class="ans"><p>${f.a}</p></div>
+  </div>`).join("");
+
+/* =================================================================
+   BEHAVIOUR
+   ================================================================= */
+$("year").textContent = new Date().getFullYear();
+
+// Sticky nav state
+const nav = $("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive:true});
+
+// Mobile menu
+const navLinks = $("navLinks"), navToggle = $("navToggle");
+navToggle.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", open);
+});
+navLinks.addEventListener("click", e => { if(e.target.tagName==="A") navLinks.classList.remove("open"); });
+
+// Theme toggle (in-memory; swap to localStorage when self-hosting)
+const root = document.documentElement;
+$("themeToggle").addEventListener("click", () => {
+  const dark = root.getAttribute("data-theme") === "dark";
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+  $("themeIcon").innerHTML = dark
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>'
+    : '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+});
+
+// FAQ accordion
+$("faqList").addEventListener("click", e => {
+  const btn = e.target.closest("button"); if(!btn) return;
+  const qa = btn.parentElement, ans = qa.querySelector(".ans");
+  const open = qa.getAttribute("aria-expanded") === "true";
+  qa.setAttribute("aria-expanded", !open);
+  ans.style.maxHeight = open ? null : ans.scrollHeight + "px";
+});
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }});
+}, {threshold:.14});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Animated stat counters
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if(!en.isIntersecting) return;
+    const el = en.target.querySelector(".num");
+    const target = +el.dataset.count, suffix = el.dataset.suffix || "", dec = el.dataset.decimal;
+    const span = el.querySelector("span");
+    const fmt = v => dec ? (v/10).toFixed(1) : (v>=1000 ? Math.round(v).toLocaleString() : Math.round(v));
+    if(reduce){ (span||el).textContent = fmt(target)+(span?"":suffix); if(span&&suffix)el.append(suffix); countIO.unobserve(en.target); return; }
+    let start=null; const dur=1400;
+    const tick = t => {
+      if(!start) start=t;
+      const p = Math.min((t-start)/dur, 1), ease = 1-Math.pow(1-p,3), v = target*ease;
+      if(span){ span.textContent = fmt(v); } else { el.textContent = fmt(v)+suffix; }
+      if(p<1) requestAnimationFrame(tick);
+      else if(span){ span.textContent = fmt(target); el.innerHTML = ""; el.append(span); if(suffix) el.append(suffix); }
+    };
+    requestAnimationFrame(tick);
+    countIO.unobserve(en.target);
+  });
+}, {threshold:.6});
+document.querySelectorAll(".stat").forEach(s => countIO.observe(s));
+</script>
+</body>
+</html>
